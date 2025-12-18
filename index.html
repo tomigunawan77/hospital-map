@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.6.0/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.6.0/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_f8acd1532efcaf43b12a5705e4f8c62c {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+            </style>
+        
+</head>
+<body>
+    
+    
+<div style="
+    position: fixed; 
+    bottom: 30px; left: 20px; 
+    width: 460px; 
+    background-color: white;
+    border:2px solid #555;
+    z-index:9999;
+    font-size:13px;
+    padding:10px;
+    line-height:1.25;">
+<b>Legend – Hospital List (Click to Zoom)</b><br><br>
+
+    <div style="margin-bottom:3px;">
+      <a href="#" onclick="map_f8acd1532efcaf43b12a5705e4f8c62c.setView([-5.111042852,119.5166451], 10); return false;"
+         style="text-decoration:none;color:#0d47a1;">
+        1. RS Dr. Tadjuddin Chalid
+      </a>
+    </div>
+    
+    <div style="margin-bottom:3px;">
+      <a href="#" onclick="map_f8acd1532efcaf43b12a5705e4f8c62c.setView([-8.703399697,115.2488515], 10); return false;"
+         style="text-decoration:none;color:#0d47a1;">
+        2. RS Umum Daerah Bali Mandara
+      </a>
+    </div>
+    
+    <div style="margin-bottom:3px;">
+      <a href="#" onclick="map_f8acd1532efcaf43b12a5705e4f8c62c.setView([-0.299587597,100.3661863], 10); return false;"
+         style="text-decoration:none;color:#0d47a1;">
+        3. RS Umum Daerah Dr. Achmad Mochtar
+      </a>
+    </div>
+    
+    <div style="margin-bottom:3px;">
+      <a href="#" onclick="map_f8acd1532efcaf43b12a5705e4f8c62c.setView([-0.972645679,131.3509575], 10); return false;"
+         style="text-decoration:none;color:#0d47a1;">
+        4. RS Umum Daerah Kabupaten Sorong
+      </a>
+    </div>
+    
+    <div style="margin-bottom:3px;">
+      <a href="#" onclick="map_f8acd1532efcaf43b12a5705e4f8c62c.setView([-6.163483297,106.6379257], 10); return false;"
+         style="text-decoration:none;color:#0d47a1;">
+        5. RS Umum Daerah Kabupaten Tangerang
+      </a>
+    </div>
+    
+    <div style="margin-bottom:3px;">
+      <a href="#" onclick="map_f8acd1532efcaf43b12a5705e4f8c62c.setView([-7.824755406,110.3778455], 10); return false;"
+         style="text-decoration:none;color:#0d47a1;">
+        6. RS Umum Daerah Kota Yogyakarta
+      </a>
+    </div>
+    
+    <div style="margin-bottom:3px;">
+      <a href="#" onclick="map_f8acd1532efcaf43b12a5705e4f8c62c.setView([-2.651195403,118.8589939], 10); return false;"
+         style="text-decoration:none;color:#0d47a1;">
+        7. RS Umum Daerah Provinsi Sulawesi Barat (Mamuju)
+      </a>
+    </div>
+    
+    <div style="margin-bottom:3px;">
+      <a href="#" onclick="map_f8acd1532efcaf43b12a5705e4f8c62c.setView([-3.707592446,128.1656621], 10); return false;"
+         style="text-decoration:none;color:#0d47a1;">
+        8. RS Umum Dr. M. Haulussy Ambon
+      </a>
+    </div>
+    
+    <div style="margin-bottom:3px;">
+      <a href="#" onclick="map_f8acd1532efcaf43b12a5705e4f8c62c.setView([3.613626366,98.71458059], 10); return false;"
+         style="text-decoration:none;color:#0d47a1;">
+        9. RS Umum Haji Medan
+      </a>
+    </div>
+    
+    <div style="margin-bottom:3px;">
+      <a href="#" onclick="map_f8acd1532efcaf43b12a5705e4f8c62c.setView([-10.22082637,123.577965], 10); return false;"
+         style="text-decoration:none;color:#0d47a1;">
+        10. RS Umum Pusat dr. Ben Mboi
+      </a>
+    </div>
+    
+    <div style="margin-bottom:3px;">
+      <a href="#" onclick="map_f8acd1532efcaf43b12a5705e4f8c62c.setView([-3.661185861,128.1863366], 10); return false;"
+         style="text-decoration:none;color:#0d47a1;">
+        11. RS Umum Pusat Dr. J. Leimena Ambon
+      </a>
+    </div>
+    
+    <div style="margin-bottom:3px;">
+      <a href="#" onclick="map_f8acd1532efcaf43b12a5705e4f8c62c.setView([-6.993998806,110.4074682], 10); return false;"
+         style="text-decoration:none;color:#0d47a1;">
+        12. RS Umum Pusat Dr. Kariadi
+      </a>
+    </div>
+    
+    <div style="margin-bottom:3px;">
+      <a href="#" onclick="map_f8acd1532efcaf43b12a5705e4f8c62c.setView([-6.16219915,106.6346271], 10); return false;"
+         style="text-decoration:none;color:#0d47a1;">
+        13. RSUP Dr. Sitanala Tangerang
+      </a>
+    </div>
+    
+    <div style="margin-bottom:3px;">
+      <a href="#" onclick="map_f8acd1532efcaf43b12a5705e4f8c62c.setView([1.45429913,124.8081456], 10); return false;"
+         style="text-decoration:none;color:#0d47a1;">
+        14. RSUP Prof. Dr. R. D. Kandou
+      </a>
+    </div>
+    
+    <div style="margin-bottom:3px;">
+      <a href="#" onclick="map_f8acd1532efcaf43b12a5705e4f8c62c.setView([0.782152945,127.3757866], 10); return false;"
+         style="text-decoration:none;color:#0d47a1;">
+        15. RS Umum Daerah Dr. H. Chasan Boesoirie
+      </a>
+    </div>
+    
+    <div style="margin-bottom:3px;">
+      <a href="#" onclick="map_f8acd1532efcaf43b12a5705e4f8c62c.setView([-5.162228227,119.4181758], 10); return false;"
+         style="text-decoration:none;color:#0d47a1;">
+        16. RS Umum Daerah Labuang Baji
+      </a>
+    </div>
+    
+    <div style="margin-bottom:3px;">
+      <a href="#" onclick="map_f8acd1532efcaf43b12a5705e4f8c62c.setView([-2.979446107,104.8633489], 10); return false;"
+         style="text-decoration:none;color:#0d47a1;">
+        17. RS Umum Pusat Dr. Rivai Abdullah Banyuasin
+      </a>
+    </div>
+    
+    <div style="margin-bottom:3px;">
+      <a href="#" onclick="map_f8acd1532efcaf43b12a5705e4f8c62c.setView([-7.554380449,110.7870947], 10); return false;"
+         style="text-decoration:none;color:#0d47a1;">
+        18. RS Umum Pusat Surakarta
+      </a>
+    </div>
+    
+<hr style="margin:6px 0;">
+<i style="font-size:11px;">
+Indicative locations only.<br>
+Final allocation to be determined during retender process.
+</i>
+</div>
+    
+            <div class="folium-map" id="map_f8acd1532efcaf43b12a5705e4f8c62c" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_f8acd1532efcaf43b12a5705e4f8c62c = L.map(
+                "map_f8acd1532efcaf43b12a5705e4f8c62c",
+                {
+                    center: [-2.5, 118.0],
+                    crs: L.CRS.EPSG3857,
+                    zoom: 5,
+                    zoomControl: true,
+                    preferCanvas: false,
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_4cdd6510cb7b18377f5a659ef82d984c = L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "Data by \u0026copy; \u003ca href=\"http://openstreetmap.org\"\u003eOpenStreetMap\u003c/a\u003e, under \u003ca href=\"http://www.openstreetmap.org/copyright\"\u003eODbL\u003c/a\u003e.", "detectRetina": false, "maxNativeZoom": 18, "maxZoom": 18, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            ).addTo(map_f8acd1532efcaf43b12a5705e4f8c62c);
+        
+    
+            var marker_8a904984790160975fe0e7e5343a2cea = L.marker(
+                [-5.111042852, 119.5166451],
+                {}
+            ).addTo(map_f8acd1532efcaf43b12a5705e4f8c62c);
+        
+    
+            var div_icon_4181b0f3aa53e3669c2930e3234ed55b = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                background-color:#c62828;\n                color:white;\n                border-radius:50%;\n                width:26px;\n                height:26px;\n                text-align:center;\n                line-height:26px;\n                font-size:12px;\n                font-weight:bold;\"\u003e\n                1\n            \u003c/div\u003e", "iconAnchor": [15, 15], "iconSize": [30, 30]});
+            marker_8a904984790160975fe0e7e5343a2cea.setIcon(div_icon_4181b0f3aa53e3669c2930e3234ed55b);
+        
+    
+        var popup_b0ae11e246f670ee38202530501c26fe = L.popup({"maxWidth": "100%"});
+
+        
+            var html_1696635d9250b9003dfcd375a1150194 = $(`<div id="html_1696635d9250b9003dfcd375a1150194" style="width: 100.0%; height: 100.0%;"><b>1. RS Dr. Tadjuddin Chalid</b><br>Jl. Paccerakkang No.67, Paccerakkang, Kec. Biringkanaya, Kota Makassar, Sulawesi Selatan 90241<br><i>Sulawesi Selatan</i></div>`)[0];
+            popup_b0ae11e246f670ee38202530501c26fe.setContent(html_1696635d9250b9003dfcd375a1150194);
+        
+
+        marker_8a904984790160975fe0e7e5343a2cea.bindPopup(popup_b0ae11e246f670ee38202530501c26fe)
+        ;
+
+        
+    
+    
+            marker_8a904984790160975fe0e7e5343a2cea.bindTooltip(
+                `<div>
+                     1. RS Dr. Tadjuddin Chalid
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_a0629f98ef74d93c2023f93f019ba0b6 = L.marker(
+                [-8.703399697, 115.2488515],
+                {}
+            ).addTo(map_f8acd1532efcaf43b12a5705e4f8c62c);
+        
+    
+            var div_icon_86a0f4540f4e88428a808aee1f19bfe8 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                background-color:#c62828;\n                color:white;\n                border-radius:50%;\n                width:26px;\n                height:26px;\n                text-align:center;\n                line-height:26px;\n                font-size:12px;\n                font-weight:bold;\"\u003e\n                2\n            \u003c/div\u003e", "iconAnchor": [15, 15], "iconSize": [30, 30]});
+            marker_a0629f98ef74d93c2023f93f019ba0b6.setIcon(div_icon_86a0f4540f4e88428a808aee1f19bfe8);
+        
+    
+        var popup_4f8d203c2fc3879a8124d4721528bdf6 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_54c67b4bd3c81a4160e6e19f2d24f61d = $(`<div id="html_54c67b4bd3c81a4160e6e19f2d24f61d" style="width: 100.0%; height: 100.0%;"><b>2. RS Umum Daerah Bali Mandara</b><br>Jl. Bypass Ngurah Rai No.548, Sanur Kauh, Denpasar Selatan, Kota Denpasar, Bali<br><i>Bali</i></div>`)[0];
+            popup_4f8d203c2fc3879a8124d4721528bdf6.setContent(html_54c67b4bd3c81a4160e6e19f2d24f61d);
+        
+
+        marker_a0629f98ef74d93c2023f93f019ba0b6.bindPopup(popup_4f8d203c2fc3879a8124d4721528bdf6)
+        ;
+
+        
+    
+    
+            marker_a0629f98ef74d93c2023f93f019ba0b6.bindTooltip(
+                `<div>
+                     2. RS Umum Daerah Bali Mandara
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_cb7c2959f46a3e05c6504db33bb72398 = L.marker(
+                [-0.299587597, 100.3661863],
+                {}
+            ).addTo(map_f8acd1532efcaf43b12a5705e4f8c62c);
+        
+    
+            var div_icon_754e5e4bc7d60d7f85f0c9223966fbc2 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                background-color:#c62828;\n                color:white;\n                border-radius:50%;\n                width:26px;\n                height:26px;\n                text-align:center;\n                line-height:26px;\n                font-size:12px;\n                font-weight:bold;\"\u003e\n                3\n            \u003c/div\u003e", "iconAnchor": [15, 15], "iconSize": [30, 30]});
+            marker_cb7c2959f46a3e05c6504db33bb72398.setIcon(div_icon_754e5e4bc7d60d7f85f0c9223966fbc2);
+        
+    
+        var popup_96ece281cb52a0a529f6e4065d60e977 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_aadce7e3fbb8f4e0b46d949e0f01d804 = $(`<div id="html_aadce7e3fbb8f4e0b46d949e0f01d804" style="width: 100.0%; height: 100.0%;"><b>3. RS Umum Daerah Dr. Achmad Mochtar</b><br>Jl. Dr. Abdul Rivai No.1, Bukit Apit Puhun, Kec. Guguk Panjang, Kota Bukittinggi, Sumatera Barat 26136<br><i>Sumatera Barat</i></div>`)[0];
+            popup_96ece281cb52a0a529f6e4065d60e977.setContent(html_aadce7e3fbb8f4e0b46d949e0f01d804);
+        
+
+        marker_cb7c2959f46a3e05c6504db33bb72398.bindPopup(popup_96ece281cb52a0a529f6e4065d60e977)
+        ;
+
+        
+    
+    
+            marker_cb7c2959f46a3e05c6504db33bb72398.bindTooltip(
+                `<div>
+                     3. RS Umum Daerah Dr. Achmad Mochtar
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_1513f2d5961a7a3fcd49732bbec3e877 = L.marker(
+                [-0.972645679, 131.3509575],
+                {}
+            ).addTo(map_f8acd1532efcaf43b12a5705e4f8c62c);
+        
+    
+            var div_icon_b03cda91e083b3c174b46476b9f694ef = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                background-color:#c62828;\n                color:white;\n                border-radius:50%;\n                width:26px;\n                height:26px;\n                text-align:center;\n                line-height:26px;\n                font-size:12px;\n                font-weight:bold;\"\u003e\n                4\n            \u003c/div\u003e", "iconAnchor": [15, 15], "iconSize": [30, 30]});
+            marker_1513f2d5961a7a3fcd49732bbec3e877.setIcon(div_icon_b03cda91e083b3c174b46476b9f694ef);
+        
+    
+        var popup_c5138f4a5f216879c2a51da28d943c9c = L.popup({"maxWidth": "100%"});
+
+        
+            var html_d57d5a0041ba9967ab969a0ac1f9df0d = $(`<div id="html_d57d5a0041ba9967ab969a0ac1f9df0d" style="width: 100.0%; height: 100.0%;"><b>4. RS Umum Daerah Kabupaten Sorong</b><br>Jl. Sorong Jl. Klamono No.Km 22, Kelurahan Klafma, Aimas, Kec. Aimas, Kabupaten Sorong, Papua Barat Daya 98418<br><i>Papua Barat</i></div>`)[0];
+            popup_c5138f4a5f216879c2a51da28d943c9c.setContent(html_d57d5a0041ba9967ab969a0ac1f9df0d);
+        
+
+        marker_1513f2d5961a7a3fcd49732bbec3e877.bindPopup(popup_c5138f4a5f216879c2a51da28d943c9c)
+        ;
+
+        
+    
+    
+            marker_1513f2d5961a7a3fcd49732bbec3e877.bindTooltip(
+                `<div>
+                     4. RS Umum Daerah Kabupaten Sorong
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_7c896f82118780c10903e22d6dbac1f5 = L.marker(
+                [-6.163483297, 106.6379257],
+                {}
+            ).addTo(map_f8acd1532efcaf43b12a5705e4f8c62c);
+        
+    
+            var div_icon_f93c09ba06a7b7fcef2a0f423e30de01 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                background-color:#c62828;\n                color:white;\n                border-radius:50%;\n                width:26px;\n                height:26px;\n                text-align:center;\n                line-height:26px;\n                font-size:12px;\n                font-weight:bold;\"\u003e\n                5\n            \u003c/div\u003e", "iconAnchor": [15, 15], "iconSize": [30, 30]});
+            marker_7c896f82118780c10903e22d6dbac1f5.setIcon(div_icon_f93c09ba06a7b7fcef2a0f423e30de01);
+        
+    
+        var popup_1a36ffa75f1a7610c7dd01e5db437bb9 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_666e0aaf4fedfeb01e63facf08884803 = $(`<div id="html_666e0aaf4fedfeb01e63facf08884803" style="width: 100.0%; height: 100.0%;"><b>5. RS Umum Daerah Kabupaten Tangerang</b><br>Jl. Jend. Ahmad Yani No.9, RT.001/RW.003, Sukaasih, Kec. Tangerang, Kota Tangerang, Banten 15111<br><i>Banten</i></div>`)[0];
+            popup_1a36ffa75f1a7610c7dd01e5db437bb9.setContent(html_666e0aaf4fedfeb01e63facf08884803);
+        
+
+        marker_7c896f82118780c10903e22d6dbac1f5.bindPopup(popup_1a36ffa75f1a7610c7dd01e5db437bb9)
+        ;
+
+        
+    
+    
+            marker_7c896f82118780c10903e22d6dbac1f5.bindTooltip(
+                `<div>
+                     5. RS Umum Daerah Kabupaten Tangerang
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_e4af59f787c0339ec2089c3c37b2a5a1 = L.marker(
+                [-7.824755406, 110.3778455],
+                {}
+            ).addTo(map_f8acd1532efcaf43b12a5705e4f8c62c);
+        
+    
+            var div_icon_7d57a809e283d3dfff0ea1850f62db8b = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                background-color:#c62828;\n                color:white;\n                border-radius:50%;\n                width:26px;\n                height:26px;\n                text-align:center;\n                line-height:26px;\n                font-size:12px;\n                font-weight:bold;\"\u003e\n                6\n            \u003c/div\u003e", "iconAnchor": [15, 15], "iconSize": [30, 30]});
+            marker_e4af59f787c0339ec2089c3c37b2a5a1.setIcon(div_icon_7d57a809e283d3dfff0ea1850f62db8b);
+        
+    
+        var popup_fc04d4c13a2a8cc0ccb2d508e5851c29 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_88de82fbce892338f7f5de7e98c7fc93 = $(`<div id="html_88de82fbce892338f7f5de7e98c7fc93" style="width: 100.0%; height: 100.0%;"><b>6. RS Umum Daerah Kota Yogyakarta</b><br>Jl. Ki Ageng Pemanahan No.1-6, Sorosutan, Kec. Umbulharjo, Kota Yogyakarta, Daerah Istimewa Yogyakarta 55162<br><i>DI Yogyakarta</i></div>`)[0];
+            popup_fc04d4c13a2a8cc0ccb2d508e5851c29.setContent(html_88de82fbce892338f7f5de7e98c7fc93);
+        
+
+        marker_e4af59f787c0339ec2089c3c37b2a5a1.bindPopup(popup_fc04d4c13a2a8cc0ccb2d508e5851c29)
+        ;
+
+        
+    
+    
+            marker_e4af59f787c0339ec2089c3c37b2a5a1.bindTooltip(
+                `<div>
+                     6. RS Umum Daerah Kota Yogyakarta
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_d05358381d268a7cf8a0dd48bddac744 = L.marker(
+                [-2.651195403, 118.8589939],
+                {}
+            ).addTo(map_f8acd1532efcaf43b12a5705e4f8c62c);
+        
+    
+            var div_icon_c9281c0a61bb58f3fbd390804d6cd3d6 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                background-color:#c62828;\n                color:white;\n                border-radius:50%;\n                width:26px;\n                height:26px;\n                text-align:center;\n                line-height:26px;\n                font-size:12px;\n                font-weight:bold;\"\u003e\n                7\n            \u003c/div\u003e", "iconAnchor": [15, 15], "iconSize": [30, 30]});
+            marker_d05358381d268a7cf8a0dd48bddac744.setIcon(div_icon_c9281c0a61bb58f3fbd390804d6cd3d6);
+        
+    
+        var popup_3307e7cf95d2dfa30f83c98a00aa05ec = L.popup({"maxWidth": "100%"});
+
+        
+            var html_8a446ca94ea3ced8eba05e10458ef8dc = $(`<div id="html_8a446ca94ea3ced8eba05e10458ef8dc" style="width: 100.0%; height: 100.0%;"><b>7. RS Umum Daerah Provinsi Sulawesi Barat (Mamuju)</b><br>Jl. RE Martadinata, Simboro, Simboro and Islands District, Kabupaten Mamuju, Sulawesi Barat 91512<br><i>Sulawesi Barat</i></div>`)[0];
+            popup_3307e7cf95d2dfa30f83c98a00aa05ec.setContent(html_8a446ca94ea3ced8eba05e10458ef8dc);
+        
+
+        marker_d05358381d268a7cf8a0dd48bddac744.bindPopup(popup_3307e7cf95d2dfa30f83c98a00aa05ec)
+        ;
+
+        
+    
+    
+            marker_d05358381d268a7cf8a0dd48bddac744.bindTooltip(
+                `<div>
+                     7. RS Umum Daerah Provinsi Sulawesi Barat (Mamuju)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_c7eca03e1b43192c279c1a12393c2fc5 = L.marker(
+                [-3.707592446, 128.1656621],
+                {}
+            ).addTo(map_f8acd1532efcaf43b12a5705e4f8c62c);
+        
+    
+            var div_icon_d69d620c62d7f7c22e41f56dcd63f8f7 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                background-color:#c62828;\n                color:white;\n                border-radius:50%;\n                width:26px;\n                height:26px;\n                text-align:center;\n                line-height:26px;\n                font-size:12px;\n                font-weight:bold;\"\u003e\n                8\n            \u003c/div\u003e", "iconAnchor": [15, 15], "iconSize": [30, 30]});
+            marker_c7eca03e1b43192c279c1a12393c2fc5.setIcon(div_icon_d69d620c62d7f7c22e41f56dcd63f8f7);
+        
+    
+        var popup_29781d7b0040c0eaa6a47a47eb5ecc70 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_e032eecf48be40765b038798c0fbda4e = $(`<div id="html_e032eecf48be40765b038798c0fbda4e" style="width: 100.0%; height: 100.0%;"><b>8. RS Umum Dr. M. Haulussy Ambon</b><br>Jl. DR. Kayadoe, Kel Benteng, Kec. Nusaniwe, Kota Ambon, Maluku 97116<br><i>Maluku</i></div>`)[0];
+            popup_29781d7b0040c0eaa6a47a47eb5ecc70.setContent(html_e032eecf48be40765b038798c0fbda4e);
+        
+
+        marker_c7eca03e1b43192c279c1a12393c2fc5.bindPopup(popup_29781d7b0040c0eaa6a47a47eb5ecc70)
+        ;
+
+        
+    
+    
+            marker_c7eca03e1b43192c279c1a12393c2fc5.bindTooltip(
+                `<div>
+                     8. RS Umum Dr. M. Haulussy Ambon
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_cfbd7d6e4ed66de69cb057f930e76260 = L.marker(
+                [3.613626366, 98.71458059],
+                {}
+            ).addTo(map_f8acd1532efcaf43b12a5705e4f8c62c);
+        
+    
+            var div_icon_43b3779214a1cfb4ef4583336007b4c9 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                background-color:#c62828;\n                color:white;\n                border-radius:50%;\n                width:26px;\n                height:26px;\n                text-align:center;\n                line-height:26px;\n                font-size:12px;\n                font-weight:bold;\"\u003e\n                9\n            \u003c/div\u003e", "iconAnchor": [15, 15], "iconSize": [30, 30]});
+            marker_cfbd7d6e4ed66de69cb057f930e76260.setIcon(div_icon_43b3779214a1cfb4ef4583336007b4c9);
+        
+    
+        var popup_977a9bd6a5fc4ef4f7e36f2b0a49ccc2 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_9f226c04444af527108866e8821f3275 = $(`<div id="html_9f226c04444af527108866e8821f3275" style="width: 100.0%; height: 100.0%;"><b>9. RS Umum Haji Medan</b><br>Jl. Rumah Sakit H. No.47, Kenangan Baru, Kec. Percut Sei Tuan, Kabupaten Deli Serdang, Sumatera Utara 20371<br><i>Sumatera Utara</i></div>`)[0];
+            popup_977a9bd6a5fc4ef4f7e36f2b0a49ccc2.setContent(html_9f226c04444af527108866e8821f3275);
+        
+
+        marker_cfbd7d6e4ed66de69cb057f930e76260.bindPopup(popup_977a9bd6a5fc4ef4f7e36f2b0a49ccc2)
+        ;
+
+        
+    
+    
+            marker_cfbd7d6e4ed66de69cb057f930e76260.bindTooltip(
+                `<div>
+                     9. RS Umum Haji Medan
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_445e6b7e9f1e332f24b7f56e8250bffe = L.marker(
+                [-10.22082637, 123.577965],
+                {}
+            ).addTo(map_f8acd1532efcaf43b12a5705e4f8c62c);
+        
+    
+            var div_icon_c5d8e30422b2360eea821c2957a4cb15 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                background-color:#c62828;\n                color:white;\n                border-radius:50%;\n                width:26px;\n                height:26px;\n                text-align:center;\n                line-height:26px;\n                font-size:12px;\n                font-weight:bold;\"\u003e\n                10\n            \u003c/div\u003e", "iconAnchor": [15, 15], "iconSize": [30, 30]});
+            marker_445e6b7e9f1e332f24b7f56e8250bffe.setIcon(div_icon_c5d8e30422b2360eea821c2957a4cb15);
+        
+    
+        var popup_1584f5960199084b4131b698c26518e5 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_f47de6aa81a5514e1b13154d2ea3fc80 = $(`<div id="html_f47de6aa81a5514e1b13154d2ea3fc80" style="width: 100.0%; height: 100.0%;"><b>10. RS Umum Pusat dr. Ben Mboi</b><br>QHHH+X52, Manulai II, Alak, Kupang City, East Nusa Tenggara<br><i>Nusa Tenggara Timur</i></div>`)[0];
+            popup_1584f5960199084b4131b698c26518e5.setContent(html_f47de6aa81a5514e1b13154d2ea3fc80);
+        
+
+        marker_445e6b7e9f1e332f24b7f56e8250bffe.bindPopup(popup_1584f5960199084b4131b698c26518e5)
+        ;
+
+        
+    
+    
+            marker_445e6b7e9f1e332f24b7f56e8250bffe.bindTooltip(
+                `<div>
+                     10. RS Umum Pusat dr. Ben Mboi
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_46599ed79e1d48c9a721658c630a0333 = L.marker(
+                [-3.661185861, 128.1863366],
+                {}
+            ).addTo(map_f8acd1532efcaf43b12a5705e4f8c62c);
+        
+    
+            var div_icon_901cbb08b4dae12c00e60d4b134eecba = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                background-color:#c62828;\n                color:white;\n                border-radius:50%;\n                width:26px;\n                height:26px;\n                text-align:center;\n                line-height:26px;\n                font-size:12px;\n                font-weight:bold;\"\u003e\n                11\n            \u003c/div\u003e", "iconAnchor": [15, 15], "iconSize": [30, 30]});
+            marker_46599ed79e1d48c9a721658c630a0333.setIcon(div_icon_901cbb08b4dae12c00e60d4b134eecba);
+        
+    
+        var popup_28cd1d84c35a0fbddee7e83a06ed5faa = L.popup({"maxWidth": "100%"});
+
+        
+            var html_ac19fb952db37996397ca9ea9dd9c7d3 = $(`<div id="html_ac19fb952db37996397ca9ea9dd9c7d3" style="width: 100.0%; height: 100.0%;"><b>11. RS Umum Pusat Dr. J. Leimena Ambon</b><br>Jl. R. Suprapto No.123, Rumah Tiga, Kec. Tlk. Ambon, Kota Ambon, Maluku<br><i>Maluku</i></div>`)[0];
+            popup_28cd1d84c35a0fbddee7e83a06ed5faa.setContent(html_ac19fb952db37996397ca9ea9dd9c7d3);
+        
+
+        marker_46599ed79e1d48c9a721658c630a0333.bindPopup(popup_28cd1d84c35a0fbddee7e83a06ed5faa)
+        ;
+
+        
+    
+    
+            marker_46599ed79e1d48c9a721658c630a0333.bindTooltip(
+                `<div>
+                     11. RS Umum Pusat Dr. J. Leimena Ambon
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_d35edd3ab7b43e5042a7693e0e3a51e4 = L.marker(
+                [-6.993998806, 110.4074682],
+                {}
+            ).addTo(map_f8acd1532efcaf43b12a5705e4f8c62c);
+        
+    
+            var div_icon_cf817827925c4a22ca1b9f857139be5d = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                background-color:#c62828;\n                color:white;\n                border-radius:50%;\n                width:26px;\n                height:26px;\n                text-align:center;\n                line-height:26px;\n                font-size:12px;\n                font-weight:bold;\"\u003e\n                12\n            \u003c/div\u003e", "iconAnchor": [15, 15], "iconSize": [30, 30]});
+            marker_d35edd3ab7b43e5042a7693e0e3a51e4.setIcon(div_icon_cf817827925c4a22ca1b9f857139be5d);
+        
+    
+        var popup_5184cfc96781ca08c05e92fffa022153 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_a5ed56f3f245a773e24de78a6ab524e2 = $(`<div id="html_a5ed56f3f245a773e24de78a6ab524e2" style="width: 100.0%; height: 100.0%;"><b>12. RS Umum Pusat Dr. Kariadi</b><br>Jl. DR. Sutomo No.16, Randusari, Kec. Semarang Sel., Kota Semarang, Jawa Tengah 50244<br><i>Jawa Tengah</i></div>`)[0];
+            popup_5184cfc96781ca08c05e92fffa022153.setContent(html_a5ed56f3f245a773e24de78a6ab524e2);
+        
+
+        marker_d35edd3ab7b43e5042a7693e0e3a51e4.bindPopup(popup_5184cfc96781ca08c05e92fffa022153)
+        ;
+
+        
+    
+    
+            marker_d35edd3ab7b43e5042a7693e0e3a51e4.bindTooltip(
+                `<div>
+                     12. RS Umum Pusat Dr. Kariadi
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_c5f06a28c9689ea158669397f1a92df7 = L.marker(
+                [-6.16219915, 106.6346271],
+                {}
+            ).addTo(map_f8acd1532efcaf43b12a5705e4f8c62c);
+        
+    
+            var div_icon_deff94fec4844235245f09e8b19fe349 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                background-color:#c62828;\n                color:white;\n                border-radius:50%;\n                width:26px;\n                height:26px;\n                text-align:center;\n                line-height:26px;\n                font-size:12px;\n                font-weight:bold;\"\u003e\n                13\n            \u003c/div\u003e", "iconAnchor": [15, 15], "iconSize": [30, 30]});
+            marker_c5f06a28c9689ea158669397f1a92df7.setIcon(div_icon_deff94fec4844235245f09e8b19fe349);
+        
+    
+        var popup_37c301bc04954b9cbadc69a64351bd2f = L.popup({"maxWidth": "100%"});
+
+        
+            var html_daa30f7e84b4959003c5c6d460d265c3 = $(`<div id="html_daa30f7e84b4959003c5c6d460d265c3" style="width: 100.0%; height: 100.0%;"><b>13. RSUP Dr. Sitanala Tangerang</b><br>Jl. DR. Sitanala No.99, RT.002/RW.003, Karang Sari, Kec. Neglasari, Kota Tangerang, Banten 15121<br><i>Banten</i></div>`)[0];
+            popup_37c301bc04954b9cbadc69a64351bd2f.setContent(html_daa30f7e84b4959003c5c6d460d265c3);
+        
+
+        marker_c5f06a28c9689ea158669397f1a92df7.bindPopup(popup_37c301bc04954b9cbadc69a64351bd2f)
+        ;
+
+        
+    
+    
+            marker_c5f06a28c9689ea158669397f1a92df7.bindTooltip(
+                `<div>
+                     13. RSUP Dr. Sitanala Tangerang
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_3c1432d3894d83b29a8caf23ec4ffaee = L.marker(
+                [1.45429913, 124.8081456],
+                {}
+            ).addTo(map_f8acd1532efcaf43b12a5705e4f8c62c);
+        
+    
+            var div_icon_1073e4f263f4ec976ba74d2b511b50b9 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                background-color:#c62828;\n                color:white;\n                border-radius:50%;\n                width:26px;\n                height:26px;\n                text-align:center;\n                line-height:26px;\n                font-size:12px;\n                font-weight:bold;\"\u003e\n                14\n            \u003c/div\u003e", "iconAnchor": [15, 15], "iconSize": [30, 30]});
+            marker_3c1432d3894d83b29a8caf23ec4ffaee.setIcon(div_icon_1073e4f263f4ec976ba74d2b511b50b9);
+        
+    
+        var popup_71aeec845704d86e6e7bba5d759d96af = L.popup({"maxWidth": "100%"});
+
+        
+            var html_793d8de2799b8eb1482e28b39ec73928 = $(`<div id="html_793d8de2799b8eb1482e28b39ec73928" style="width: 100.0%; height: 100.0%;"><b>14. RSUP Prof. Dr. R. D. Kandou</b><br>Jl. Raya Tanawangko No.56, Malalayang Satu Barat, Kec. Malalayang, Kota Manado, Sulawesi Utara<br><i>Sulawesi Utara</i></div>`)[0];
+            popup_71aeec845704d86e6e7bba5d759d96af.setContent(html_793d8de2799b8eb1482e28b39ec73928);
+        
+
+        marker_3c1432d3894d83b29a8caf23ec4ffaee.bindPopup(popup_71aeec845704d86e6e7bba5d759d96af)
+        ;
+
+        
+    
+    
+            marker_3c1432d3894d83b29a8caf23ec4ffaee.bindTooltip(
+                `<div>
+                     14. RSUP Prof. Dr. R. D. Kandou
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_6f4124dcee6e693df4d50c4b66d677ad = L.marker(
+                [0.782152945, 127.3757866],
+                {}
+            ).addTo(map_f8acd1532efcaf43b12a5705e4f8c62c);
+        
+    
+            var div_icon_a9febfef6aad0b7ced3403207305721b = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                background-color:#c62828;\n                color:white;\n                border-radius:50%;\n                width:26px;\n                height:26px;\n                text-align:center;\n                line-height:26px;\n                font-size:12px;\n                font-weight:bold;\"\u003e\n                15\n            \u003c/div\u003e", "iconAnchor": [15, 15], "iconSize": [30, 30]});
+            marker_6f4124dcee6e693df4d50c4b66d677ad.setIcon(div_icon_a9febfef6aad0b7ced3403207305721b);
+        
+    
+        var popup_a5c5e3b891355b9176a2c39bd359f518 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_711996e44a132f9434acbda97b30af97 = $(`<div id="html_711996e44a132f9434acbda97b30af97" style="width: 100.0%; height: 100.0%;"><b>15. RS Umum Daerah Dr. H. Chasan Boesoirie</b><br>Q9JG+R8C, Jl. Cempaka, Tanah Tinggi Bar., Kec. Ternate Sel., Kota Ternate, Maluku Utara<br><i>Maluku Utara</i></div>`)[0];
+            popup_a5c5e3b891355b9176a2c39bd359f518.setContent(html_711996e44a132f9434acbda97b30af97);
+        
+
+        marker_6f4124dcee6e693df4d50c4b66d677ad.bindPopup(popup_a5c5e3b891355b9176a2c39bd359f518)
+        ;
+
+        
+    
+    
+            marker_6f4124dcee6e693df4d50c4b66d677ad.bindTooltip(
+                `<div>
+                     15. RS Umum Daerah Dr. H. Chasan Boesoirie
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_8fb9e5a6e156e4f0c88701de6413b267 = L.marker(
+                [-5.162228227, 119.4181758],
+                {}
+            ).addTo(map_f8acd1532efcaf43b12a5705e4f8c62c);
+        
+    
+            var div_icon_e3376ac06f938548d90ff8c60c313a07 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                background-color:#c62828;\n                color:white;\n                border-radius:50%;\n                width:26px;\n                height:26px;\n                text-align:center;\n                line-height:26px;\n                font-size:12px;\n                font-weight:bold;\"\u003e\n                16\n            \u003c/div\u003e", "iconAnchor": [15, 15], "iconSize": [30, 30]});
+            marker_8fb9e5a6e156e4f0c88701de6413b267.setIcon(div_icon_e3376ac06f938548d90ff8c60c313a07);
+        
+    
+        var popup_f972bbb3d785130f340f42c57e7fb028 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_5cd17b9baa129fc5e811760b32239414 = $(`<div id="html_5cd17b9baa129fc5e811760b32239414" style="width: 100.0%; height: 100.0%;"><b>16. RS Umum Daerah Labuang Baji</b><br>Jl. DR. Ratulangi No.81, Labuang Baji, Kec. Mamajang, Kota Makassar, Sulawesi Selatan 90132<br><i>Sulawesi Selatan</i></div>`)[0];
+            popup_f972bbb3d785130f340f42c57e7fb028.setContent(html_5cd17b9baa129fc5e811760b32239414);
+        
+
+        marker_8fb9e5a6e156e4f0c88701de6413b267.bindPopup(popup_f972bbb3d785130f340f42c57e7fb028)
+        ;
+
+        
+    
+    
+            marker_8fb9e5a6e156e4f0c88701de6413b267.bindTooltip(
+                `<div>
+                     16. RS Umum Daerah Labuang Baji
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_dd25e8adaa95b5a68eee0cba23f2b0c6 = L.marker(
+                [-2.979446107, 104.8633489],
+                {}
+            ).addTo(map_f8acd1532efcaf43b12a5705e4f8c62c);
+        
+    
+            var div_icon_d84767170a883a99cbf08ecb43a3f90a = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                background-color:#c62828;\n                color:white;\n                border-radius:50%;\n                width:26px;\n                height:26px;\n                text-align:center;\n                line-height:26px;\n                font-size:12px;\n                font-weight:bold;\"\u003e\n                17\n            \u003c/div\u003e", "iconAnchor": [15, 15], "iconSize": [30, 30]});
+            marker_dd25e8adaa95b5a68eee0cba23f2b0c6.setIcon(div_icon_d84767170a883a99cbf08ecb43a3f90a);
+        
+    
+        var popup_ceebbe5716b237016b38cb34713ce480 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_2350cab29e75ce9bfdfc276a9386524f = $(`<div id="html_2350cab29e75ce9bfdfc276a9386524f" style="width: 100.0%; height: 100.0%;"><b>17. RS Umum Pusat Dr. Rivai Abdullah Banyuasin</b><br>Jl. Sungai Kundur, Sungai Kedukan, Kec. Banyuasin I, Kab. Banyuasin, Sumatera Selatan 30963<br><i>Sumatera Selatan</i></div>`)[0];
+            popup_ceebbe5716b237016b38cb34713ce480.setContent(html_2350cab29e75ce9bfdfc276a9386524f);
+        
+
+        marker_dd25e8adaa95b5a68eee0cba23f2b0c6.bindPopup(popup_ceebbe5716b237016b38cb34713ce480)
+        ;
+
+        
+    
+    
+            marker_dd25e8adaa95b5a68eee0cba23f2b0c6.bindTooltip(
+                `<div>
+                     17. RS Umum Pusat Dr. Rivai Abdullah Banyuasin
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_3d2833533620c283697e64f848852beb = L.marker(
+                [-7.554380449, 110.7870947],
+                {}
+            ).addTo(map_f8acd1532efcaf43b12a5705e4f8c62c);
+        
+    
+            var div_icon_46e16fd964888dd9c1e44ad11e6af1ab = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                background-color:#c62828;\n                color:white;\n                border-radius:50%;\n                width:26px;\n                height:26px;\n                text-align:center;\n                line-height:26px;\n                font-size:12px;\n                font-weight:bold;\"\u003e\n                18\n            \u003c/div\u003e", "iconAnchor": [15, 15], "iconSize": [30, 30]});
+            marker_3d2833533620c283697e64f848852beb.setIcon(div_icon_46e16fd964888dd9c1e44ad11e6af1ab);
+        
+    
+        var popup_062a9f5e8fc5c5edee9dcce4d410a18e = L.popup({"maxWidth": "100%"});
+
+        
+            var html_ae0f4d576aeb1d3fed62c07d5e9f0a3d = $(`<div id="html_ae0f4d576aeb1d3fed62c07d5e9f0a3d" style="width: 100.0%; height: 100.0%;"><b>18. RS Umum Pusat Surakarta</b><br>Jl. Profesor DR. Soeharso No.28, Jajar, Kec. Laweyan, Kota Surakarta, Jawa Tengah 57144<br><i>Jawa Tengah</i></div>`)[0];
+            popup_062a9f5e8fc5c5edee9dcce4d410a18e.setContent(html_ae0f4d576aeb1d3fed62c07d5e9f0a3d);
+        
+
+        marker_3d2833533620c283697e64f848852beb.bindPopup(popup_062a9f5e8fc5c5edee9dcce4d410a18e)
+        ;
+
+        
+    
+    
+            marker_3d2833533620c283697e64f848852beb.bindTooltip(
+                `<div>
+                     18. RS Umum Pusat Surakarta
+                 </div>`,
+                {"sticky": true}
+            );
+        
+</script>
+</html>
